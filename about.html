@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<img src="logoDog.png" alt="hotel" class="icon">
+ABOUT LOVING HOMES
+</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+<div class="about-hero">
+  <h1>About Us</h1>
+  <p>Home • About</p>
+  <p class="about-t" id="aboutText">
+    At Loving homes in Hong Kong we treat your dogs like family
+  </p>
+  <p class="about-t2">
+    We provide a safe cozy and loving environment with personalized 
+  </p>
+  <p class="about-t3">
+  care and fun activities A second home your dog will love.
+  </p>
+</div>
+
+<div class="section">
+
+
+
+
+
+<button onclick="speakEnglish(aboutText.innerText)">🔊 Play</button>
+<button onclick="zoomIn()">🔍 Zoom In</button>
+<button onclick="zoomOut()">🔎 Zoom Out</button>
+
+
+
+</div>
+
+<!-- زر الحجز -->
+<button id="openBooking" class="book-button">Book Now</button>
+
+<!-- نموذج الحجز  -->
+<div id="bookingForm">
+  <h3>Book Your Dog's Stay</h3>
+  <form action="submit_booking.php" method="post">
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="dogName">Dog's Name:</label>
+    <input type="text" id="dogName" name="dogName" required>
+
+    <label for="dates">Stay Dates:</label>
+    <input type="text" id="dates" name="dates" placeholder="e.g., 01/04/2026 - 05/04/2026" required>
+<label for="package">Choose a Package (Optional):</label>
+    <select id="package" name="package">
+      <option value="">-- None --</option>
+      <option value="premium">Premium</option>
+      <option value="classic">Classic</option>
+      <option value="day">Day Stay</option>
+    </select>
+    <button type="submit" class="submit-button">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+  const openBtn = document.getElementById('openBooking');
+  const bookingForm = document.getElementById('bookingForm');
+
+  bookingForm.style.display = "none"; // النموذج مخفي افتراضياً
+
+  openBtn.addEventListener('click', () => {
+    bookingForm.style.display = "block"; // عرض النموذج عند الضغط
+    openBtn.scrollIntoView({behavior: "smooth"});
+  });
+</script>
+
+</body>
+</html>

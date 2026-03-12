@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.package {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.package:hover {
+    background-color: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<img src="logoDog.png" alt="hotel" class="icon">
+Our Services
+</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="section">
+<h2>Luxury Services</h2>
+<p id="serviceText">
+We offer spa treatments, smart rooms, gourmet dining, and 24/7 premium guest service.
+</p>
+
+<button onclick="speakEnglish(serviceText.innerText)">🔊 Play</button>
+<button onclick="zoomIn()">🔍 Zoom In</button>
+<button onclick="zoomOut()">🔎 Zoom Out</button>
+</div>
+
+<div class="section">
+<h2>Our Facilities</h2>
+<div class="services-grid">
+<div class="card">    
+<img class="ser" src="spa.jpg" >     
+<h3>✂️ Grooming Salon & Spa</h3>
+<p>Professional grooming and relaxing spa treatments for your dog.</p>
+</div>
+<div class="card">
+<img class="room" src="room.jpg" > 
+<h3>🏡 Luxury Rooms</h3>
+<p>Rooms with underfloor heating/cooling and a TV for maximum comfort.</p>
+</div>
+<div class="card">
+<img class="Pick" src="pick up.jpg" >    
+<h3>🚗 Pick Up & Drop Off</h3>
+<p>We provide safe transportation to and from the hotel.</p>
+</div>
+<div class="card">
+<img class="out" src="Outdoor.jpg" >  
+<h3>🌳 Outdoor Pastures</h3>
+<p>Large and secure outdoor areas where dogs can run and play.</p>
+</div>
+<div class="card">
+<img class="care" src="Veterinary Care.jpg" >      
+<h3>🏥 24/7 Veterinary Care</h3>
+<p>Professional veterinary support available at any time.</p>
+</div>
+<div class="card">
+<img class="pet" src="Monitoring.jpg" >       
+<h3>📷 Pet Monitoring</h3>
+<p>Daily updates and photos so owners can stay connected.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Our Packages</h2>
+<div class="package-container">
+
+<div class="package" onclick="showAdvice('premium')">
+<h3>Premium</h3>
+<p>4 walks / activities daily</p>
+<p>Private grass area</p>
+<p>Daily photos</p>
+<p>Treat rewards</p>
+</div>
+
+<div class="package" onclick="showAdvice('classic')">
+<h3>Classic</h3>
+<p>3 walks / activities daily</p>
+<p>Indoor play barn</p>
+<p>Relaxation area</p>
+<p>Grooming session</p>
+</div>
+
+<div class="package" onclick="showAdvice('day')">
+<h3>Day Stay</h3>
+<p>2 walks daily</p>
+<p>Outdoor play area</p>
+<p>Agility course</p>
+<p>Sand digging pit</p>
+</div>
+
+</div>
+</div>
+
+<button id="openBooking" class="book-button">Book Now</button>
+<div id="bookingForm">
+  <h3>Book Your Dog's Stay</h3>
+  <form action="submit_booking.php" method="post">
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="dogName">Dog's Name:</label>
+    <input type="text" id="dogName" name="dogName" required>
+
+    <label for="dates">Stay Dates:</label>
+    <input type="text" id="dates" name="dates" placeholder="e.g., 01/04/2026 - 05/04/2026" required>
+
+    <label for="package">Choose a Package (Optional):</label>
+    <select id="package" name="package">
+      <option value="">-- None --</option>
+      <option value="premium">Premium</option>
+      <option value="classic">Classic</option>
+      <option value="day">Day Stay</option>
+    </select>
+    <button type="submit" class="submit-button">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+const openBtn = document.getElementById('openBooking');
+const bookingForm = document.getElementById('bookingForm');
+bookingForm.style.display = "none"; // النموذج مخفي افتراضياً
+openBtn.addEventListener('click', () => {
+    bookingForm.style.display = "block";
+    openBtn.scrollIntoView({behavior: "smooth"});
+});
+
+// نصائح الحزم
+function showAdvice(type){
+    let text = "";
+    if(type === "premium"){
+        text = "Advice:\nIf your dog is very active, loves running, or stays for several days, the Premium package is a good choice because it includes more walks, private space, and daily updates.";
+    } else if(type === "classic"){
+        text = "Advice:\nIf your dog is calm and needs balanced care with play, rest, and grooming, the Classic package is a suitable option.";
+    } else if(type === "day"){
+        text = "Advice:\nIf your dog is staying only for a few hours or one day and just needs exercise and outdoor play, the Day Stay package is ideal.";
+    }
+    alert(text);
+}
+
+// toggle menu
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+// صوت انجليزي
+function speakEnglish(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
